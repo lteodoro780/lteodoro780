@@ -52,8 +52,8 @@ Stack: Python, Django, MapLibre GL, PMTiles, SQLite, go2rtc, systemd e Debian
 **[Lamina Rubra](https://github.com/lteodoro780/lamina-rubra)** — Motor escrito do zero em Kotlin/libGDX que roda um jogo J2ME de 2007 nativamente em Windows, Linux e Android, a partir do arquivo original do próprio jogador, com modo clássico e remaster em 1080p. Release pública com instaladores para as três plataformas.
 Stack: Kotlin, libGDX, Java 21, Android e engenharia reversa
 
-**[Sentinela AI](https://lteodoro780.github.io/casos/sentinela-ai.html)** — Ambiente de IA local e offline para redes restritas, com Ollama e Open WebUI em Docker Compose, scripts de backup, healthcheck e isolamento de rede. Em desenvolvimento: integrações com Zabbix e GLPI e base de conhecimento com RAG. O [repositório público](https://github.com/lteodoro780/SENTINELA-AI) está sendo refeito do zero; o estudo de caso descreve o ambiente atual.
-Stack: Linux, Docker Compose, Ollama, Open WebUI e Shell Script
+**[Sentinela 2.0](https://github.com/lteodoro780/SENTINELA-AI)** — IA local para infraestrutura: Open WebUI e Ollama com um servidor de ferramentas próprio (FastAPI) que consulta o Zabbix, o GLPI e faz diagnósticos de rede. Ações de escrita só com confirmação humana, auditoria, contêiner endurecido, 34 testes e CI. [Estudo de caso](https://lteodoro780.github.io/casos/sentinela-ai.html).
+Stack: Python, FastAPI, Ollama, Open WebUI, Zabbix API, GLPI API, Docker Compose e GitHub Actions
 
 **[Vanguardeira Project](https://github.com/lteodoro780/vanguardeira-project)** — Projeto de infraestrutura e inclusão digital que transformou TV Boxes ARM reaproveitadas em computadores Linux leves (60 dispositivos).
 Stack: Armbian, Debian ARM64, Linux, Amlogic, Rockchip, eMMC e Embedded Linux
@@ -136,8 +136,8 @@ Stack: Python, Django, MapLibre GL, PMTiles, SQLite, go2rtc, systemd and Debian
 **[Lamina Rubra](https://github.com/lteodoro780/lamina-rubra)** — Engine written from scratch in Kotlin/libGDX that runs a 2007 J2ME game natively on Windows, Linux and Android from the player's own original file, with a classic mode and a 1080p remaster. Public release with installers for all three platforms.
 Stack: Kotlin, libGDX, Java 21, Android and reverse engineering
 
-**[Sentinela AI](https://lteodoro780.github.io/casos/sentinela-ai.html)** — Local, offline-first AI environment for restricted networks, running Ollama and Open WebUI on Docker Compose with backup, healthcheck and network-lockdown scripts. In progress: Zabbix/GLPI integrations and a RAG knowledge base. The [public repository](https://github.com/lteodoro780/SENTINELA-AI) is being rebuilt from scratch; the case study describes the current setup.
-Stack: Linux, Docker Compose, Ollama, Open WebUI and Shell Script
+**[Sentinela 2.0](https://github.com/lteodoro780/SENTINELA-AI)** — Local AI for infrastructure teams: Open WebUI and Ollama with a custom FastAPI tool server that queries Zabbix and GLPI and runs network diagnostics. Write actions require human confirmation; audit log, hardened container, 34 tests and CI. [Case study](https://lteodoro780.github.io/casos/sentinela-ai.html).
+Stack: Python, FastAPI, Ollama, Open WebUI, Zabbix API, GLPI API, Docker Compose and GitHub Actions
 
 **[Vanguardeira Project](https://github.com/lteodoro780/vanguardeira-project)** — Infrastructure and digital inclusion project that transformed repurposed ARM TV Boxes into lightweight Linux computers (60 devices).
 Stack: Armbian, Debian ARM64, Linux, Amlogic, Rockchip, eMMC and Embedded Linux
