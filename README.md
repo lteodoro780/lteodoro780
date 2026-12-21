@@ -46,7 +46,13 @@ Stack: Kubuntu, Active Directory, CID, Rescuezilla, Bash, DHCP/VLAN, apt mirror 
 **[Sistema de Selos Veiculares](https://github.com/lteodoro780/sistema-selos-veiculares)** — Aplicação Django para gestão de pessoas, veículos e selos de identificação, com QR Code/PDF, ocorrências, painel operacional e integração LPR/ANPR. A versão pública é sanitizada, possui CI no GitHub Actions e 93 testes automatizados.
 Stack: Python, Django 5.2, SQLite, Waitress, WhiteNoise, ReportLab, JavaScript, GitHub Actions e Linux/systemd
 
-**[SENTINELA-AI](https://github.com/lteodoro780/SENTINELA-AI)** — Ambiente de IA local e offline para redes restritas, com Ollama e Open WebUI em Docker Compose, scripts de backup, healthcheck e isolamento de rede. Integrações com Zabbix e GLPI e base de conhecimento com RAG estão em desenvolvimento.
+**[Mapa CFTV](https://lteodoro780.github.io/casos/mapa-cftv.html)** — Aplicação web offline para cadastrar e analisar câmeras de segurança sobre um mapa: cones de cobertura, pontos cegos, vídeo ao vivo atrás de login, perfis de acesso e auditoria, entregue em 52 pacotes reversíveis e com 22 testes. Tem [demo no navegador](https://lteodoro780.github.io/demos/mapa-cftv/index.html) com dados fictícios.
+Stack: Python, Django, MapLibre GL, PMTiles, SQLite, go2rtc, systemd e Debian
+
+**[Lamina Rubra](https://github.com/lteodoro780/lamina-rubra)** — Motor escrito do zero em Kotlin/libGDX que roda um jogo J2ME de 2007 nativamente em Windows, Linux e Android, a partir do arquivo original do próprio jogador, com modo clássico e remaster em 1080p. Release pública com instaladores para as três plataformas.
+Stack: Kotlin, libGDX, Java 21, Android e engenharia reversa
+
+**[Sentinela AI](https://lteodoro780.github.io/casos/sentinela-ai.html)** — Ambiente de IA local e offline para redes restritas, com Ollama e Open WebUI em Docker Compose, scripts de backup, healthcheck e isolamento de rede. Em desenvolvimento: integrações com Zabbix e GLPI e base de conhecimento com RAG. O [repositório público](https://github.com/lteodoro780/SENTINELA-AI) está sendo refeito do zero; o estudo de caso descreve o ambiente atual.
 Stack: Linux, Docker Compose, Ollama, Open WebUI e Shell Script
 
 **[Vanguardeira Project](https://github.com/lteodoro780/vanguardeira-project)** — Projeto de infraestrutura e inclusão digital que transformou TV Boxes ARM reaproveitadas em computadores Linux leves (60 dispositivos).
@@ -124,7 +130,13 @@ Stack: Kubuntu, Active Directory, CID, Rescuezilla, Bash, DHCP/VLAN, apt mirror 
 **[Vehicle Seal Management System](https://github.com/lteodoro780/sistema-selos-veiculares)** — Django application for managing people, vehicles and identification seals, with QR Code/PDF generation, operational occurrences, a vehicle dashboard and LPR/ANPR integration. The public version is sanitized, includes GitHub Actions CI and 93 automated tests.
 Stack: Python, Django 5.2, SQLite, Waitress, WhiteNoise, ReportLab, JavaScript, GitHub Actions and Linux/systemd
 
-**[SENTINELA-AI](https://github.com/lteodoro780/SENTINELA-AI)** — Local, offline-first AI environment for restricted networks, running Ollama and Open WebUI on Docker Compose with backup, healthcheck and network-lockdown scripts. Zabbix/GLPI integrations and a RAG knowledge base are under development.
+**[Mapa CFTV](https://lteodoro780.github.io/casos/mapa-cftv.html)** — Offline web app to register and analyze security cameras on a map: coverage cones, blind spots, authenticated live video, access profiles and audit log, delivered in 52 reversible packages with 22 tests. Includes a [browser demo](https://lteodoro780.github.io/demos/mapa-cftv/index.html) with fictional data.
+Stack: Python, Django, MapLibre GL, PMTiles, SQLite, go2rtc, systemd and Debian
+
+**[Lamina Rubra](https://github.com/lteodoro780/lamina-rubra)** — Engine written from scratch in Kotlin/libGDX that runs a 2007 J2ME game natively on Windows, Linux and Android from the player's own original file, with a classic mode and a 1080p remaster. Public release with installers for all three platforms.
+Stack: Kotlin, libGDX, Java 21, Android and reverse engineering
+
+**[Sentinela AI](https://lteodoro780.github.io/casos/sentinela-ai.html)** — Local, offline-first AI environment for restricted networks, running Ollama and Open WebUI on Docker Compose with backup, healthcheck and network-lockdown scripts. In progress: Zabbix/GLPI integrations and a RAG knowledge base. The [public repository](https://github.com/lteodoro780/SENTINELA-AI) is being rebuilt from scratch; the case study describes the current setup.
 Stack: Linux, Docker Compose, Ollama, Open WebUI and Shell Script
 
 **[Vanguardeira Project](https://github.com/lteodoro780/vanguardeira-project)** — Infrastructure and digital inclusion project that transformed repurposed ARM TV Boxes into lightweight Linux computers (60 devices).
