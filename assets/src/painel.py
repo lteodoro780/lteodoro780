@@ -16,12 +16,12 @@ from zoneinfo import ZoneInfo
 DONO = "lteodoro780"
 FUSO = ZoneInfo("America/Sao_Paulo")
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
-# nome no painel, repositório, detalhe: "testes" ou "versao"
+# nome no painel, repositório, detalhe: "testes", "versao" ou "downloads"
 SERVICOS = [
     ("sentinela", "SENTINELA-AI", "testes"),
     ("selos-veiculares", "sistema-selos-veiculares", "testes"),
-    ("hermes-security", "hermes-security-portable", "testes"),
-    ("lamina-rubra", "lamina-rubra", "versao"),
+    ("hermes-security", "hermes-security-portable", "versao"),
+    ("lamina-rubra", "lamina-rubra", "downloads"),
 ]
 VERDE, AMBAR, VERMELHO, CINZA = "#2ee6a8", "#f2b84b", "#ff6b6b", "#a5bdc5"
 MONO = "ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace"
@@ -60,22 +60,35 @@ def contar_testes(repo):
                    if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_"))
 
 
+def baixados(repo):
+    """Soma os downloads de todas as versões, sem contar o arquivo de checksums."""
+    total, pagina = 0, 1
+    while versoes := api(f"{repo}/releases?per_page=100&page={pagina}"):
+        total += sum(a["download_count"] for v in versoes for a in v["assets"] if "SHA256" not in a["name"])
+        pagina += 1
+    return total
+
+
 def coletar():
+    detalhes = {
+        "testes": lambda r: f"{contar_testes(r)} testes",
+        "versao": lambda r: api(f"{r}/releases/latest")["tag_name"],
+        "downloads": lambda r: f"{baixados(r)} downloads",
+    }
     linhas = []
     for nome, repo, tipo in SERVICOS:
         mudou = data(api(f"{repo}/commits/main")["commit"]["committer"]["date"])
-        if tipo == "versao":
-            linhas.append((nome, VERDE, "publicado", mudou, api(f"{repo}/releases/latest")["tag_name"]))
-            continue
-        fim = resultado(repo, "ci.yml")
-        cor, texto = {"success": (VERDE, "ci ok"), "failure": (VERMELHO, "ci falhou"),
-                      None: (CINZA, "sem ci")}.get(fim, (AMBAR, "ci incerto"))
-        linhas.append((nome, cor, texto, mudou, f"{contar_testes(repo)} testes"))
+        if tipo == "downloads":  # projeto sem CI: o que se verifica é a versão publicada
+            cor, texto = VERDE, "publicado"
+        else:
+            cor, texto = {"success": (VERDE, "ci ok"), "failure": (VERMELHO, "ci falhou"),
+                          None: (CINZA, "sem ci")}.get(resultado(repo, "ci.yml"), (AMBAR, "ci incerto"))
+        linhas.append((nome, cor, texto, mudou, detalhes[tipo](repo)))
     return linhas
 
 
 def desenhar(linhas):
-    x, passo, topo = (36, 292, 492, 640), 44, 104
+    x, passo, topo = (36, 280, 470, 610), 44, 104
     h = topo + passo * len(linhas) - 8
     agora = datetime.now(FUSO)
     hoje = f"{agora.day:02d} {MESES[agora.month - 1]} {agora.year}"
