@@ -16,11 +16,11 @@ from zoneinfo import ZoneInfo
 DONO = "lteodoro780"
 FUSO = ZoneInfo("America/Sao_Paulo")
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
-# nome no painel, repositório, detalhe: "testes", "versao" ou um texto fixo
+# nome no painel, repositório, detalhe: "testes" ou "versao"
 SERVICOS = [
     ("sentinela", "SENTINELA-AI", "testes"),
     ("selos-veiculares", "sistema-selos-veiculares", "testes"),
-    ("portfolio", "lteodoro780.github.io", "site"),
+    ("hermes-security", "hermes-security-portable", "testes"),
     ("lamina-rubra", "lamina-rubra", "versao"),
 ]
 VERDE, AMBAR, VERMELHO, CINZA = "#2ee6a8", "#f2b84b", "#ff6b6b", "#a5bdc5"
@@ -70,8 +70,7 @@ def coletar():
         fim = resultado(repo, "ci.yml")
         cor, texto = {"success": (VERDE, "ci ok"), "failure": (VERMELHO, "ci falhou"),
                       None: (CINZA, "sem ci")}.get(fim, (AMBAR, "ci incerto"))
-        detalhe = f"{contar_testes(repo)} testes" if tipo == "testes" else "github pages"
-        linhas.append((nome, cor, texto, mudou, detalhe))
+        linhas.append((nome, cor, texto, mudou, f"{contar_testes(repo)} testes"))
     return linhas
 
 

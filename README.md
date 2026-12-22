@@ -27,6 +27,8 @@ Cada unidade do rack abre um projeto.
 
 <img src="https://raw.githubusercontent.com/lteodoro780/lteodoro780/output/painel.svg" alt="Painel com o estado do CI, a última mudança e um detalhe de cada projeto, atualizado todo dia" width="100%">
 
+<p align="center"><a href="https://github.com/lteodoro780/SENTINELA-AI">Sentinela</a> · <a href="https://github.com/lteodoro780/sistema-selos-veiculares">Selos Veiculares</a> · <a href="https://github.com/lteodoro780/hermes-security-portable">Hermes Security</a> · <a href="https://github.com/lteodoro780/lamina-rubra">Lamina Rubra</a></p>
+
 ## ~/problema-resolvido
 
 **Estações clonadas com o mesmo nome na rede**
