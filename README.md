@@ -23,12 +23,24 @@ Cada unidade do rack abre um projeto.
 
 <p align="center"><img src="assets/rack/topo.svg" alt="Rack de projetos" width="100%" align="top"><a href="https://lteodoro780.github.io/casos/migracao-kubuntu.html"><img src="assets/rack/kubuntu.svg" alt="Kubuntu em 300+ estações: migração para Linux com Active Directory" width="100%" align="top"></a><a href="https://github.com/lteodoro780/SENTINELA-AI"><img src="assets/rack/sentinela.svg" alt="Sentinela 2.0: IA local que consulta Zabbix e GLPI" width="100%" align="top"></a><a href="https://lteodoro780.github.io/demos/mapa-cftv/index.html"><img src="assets/rack/mapa-cftv.svg" alt="Mapa CFTV em 3D: demo com câmeras, cones e pontos cegos" width="100%" align="top"></a><a href="https://github.com/lteodoro780/sistema-selos-veiculares"><img src="assets/rack/selos.svg" alt="Selos Veiculares: selo em PDF e consulta por QR Code" width="100%" align="top"></a><a href="https://github.com/lteodoro780/vanguardeira-project"><img src="assets/rack/vanguardeira.svg" alt="Sala Vanguardeira: 60+ TV Boxes viraram estações Linux" width="100%" align="top"></a><a href="https://github.com/lteodoro780/lamina-rubra"><img src="assets/rack/lamina-rubra.svg" alt="Lamina Rubra: jogo J2ME de 2007 em um motor novo" width="100%" align="top"></a><img src="assets/rack/base.svg" alt="" width="100%" align="top"></p>
 
-## ~/atividade
+## ~/status
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lteodoro780/lteodoro780/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/lteodoro780/lteodoro780/output/snake-light.svg" alt="Gráfico animado das minhas contribuições no GitHub" width="100%">
-</picture>
+<img src="https://raw.githubusercontent.com/lteodoro780/lteodoro780/output/painel.svg" alt="Painel com o estado do CI, a última mudança e um detalhe de cada projeto, atualizado todo dia" width="100%">
+
+## ~/problema-resolvido
+
+**Estações clonadas com o mesmo nome na rede**
+
+- **Sintoma:** depois da clonagem, várias máquinas disputavam o mesmo registro no DHCP.
+- **Causa:** a imagem levava o mesmo hostname para todas as estações.
+- **Solução:** um script Bash, disparado por GPO após a instalação, monta um nome único com a VLAN do setor e o final do IP.
+
+```bash
+IP=$(hostname -I | awk '{print $1}')
+hostnamectl set-hostname "kb-vlan$(echo "$IP" | cut -d. -f3)-pc$(echo "$IP" | cut -d. -f4)"
+```
+
+O padrão de nome acima é ilustrativo. A [documentação da migração](https://github.com/lteodoro780/tluizlabs/blob/main/kubuntu-enterprise/deployment-300-estacoes.md) tem o processo completo.
 
 ## English
 
