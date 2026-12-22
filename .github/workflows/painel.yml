@@ -1,32 +1,63 @@
 name: Painel
-# Consulta o estado dos projetos e guarda o desenho na branch "output".
 on:
   schedule:
     - cron: "17 9 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/painel.yml, assets/src/painel.py]
+    paths: [README.md, .github/workflows/painel.yml, 'assets/src/*.py', 'assets/rack/*.svg']
+  pull_request:
+    paths: [README.md, .github/workflows/painel.yml, 'assets/src/*.py', 'assets/rack/*.svg']
+
 permissions:
-  contents: write
-concurrency: painel
+  contents: read
+
 jobs:
-  gerar:
+  validar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Gerar o painel
-        run: mkdir dist && python3 assets/src/painel.py dist/painel.svg
-      - name: Publicar na branch output
+      - name: Testar o indicador e conferir os desenhos
         run: |
-          cd dist
-          git init -q -b output
+          python3 -m unittest discover -s assets/src -v
+          python3 assets/src/rack.py
+          git diff --exit-code -- assets/rack
+      - name: Verificar as páginas públicas
+        if: github.event_name == 'pull_request'
+        run: python3 assets/src/links.py /tmp/topo.svg
+  gerar:
+    needs: validar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency: painel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: output
+          path: dist
+      - name: Verificar as páginas públicas
+        run: python3 assets/src/links.py dist/topo.svg
+      - name: Gerar o painel
+        id: painel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 assets/src/painel.py /tmp/painel.svg && mv /tmp/painel.svg dist/
+      - name: Publicar os resultados disponíveis
+        if: always() && steps.painel.outcome != 'skipped'
+        working-directory: dist
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -qm "Atualiza o painel"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+          git add topo.svg painel.svg
+          git diff --cached --quiet && exit 0
+          git commit -qm "Atualiza os links do rack e o painel"
+          git push origin HEAD:output
