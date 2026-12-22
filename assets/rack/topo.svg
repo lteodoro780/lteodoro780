@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 46" width="800" height="46" role="img"><title>Rack de projetos</title><style>text{font-family:ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76" width="800" height="76" role="img"><title>Rack de projetos — Projetos — </title><style>text{font-family:ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace}
+.curta{display:none}
+@media (max-width:600px){
+  .stack,.desc,.grade{display:none}
+  .nome{font-size:36px;transform:translateX(-66px)}
+  .curta{display:inline}
+  .leds{transform:translateY(-46px)}
+}
 @keyframes p{0%,100%{opacity:1}50%{opacity:.2}}
 .d{animation:p 1.4s steps(2) infinite}
-@media (prefers-reduced-motion:reduce){.d{animation:none}}</style><path d="M0 12a12 12 0 0 1 12-12H788a12 12 0 0 1 12 12V46H0z" fill="#1a2730"/><text x="40" y="30" font-size="16" font-weight="700" fill="#eef7f9">RACK-01 / PROJETOS</text><circle class="d" cx="668" cy="25" r="5" fill="#2ee6a8"/><text x="682" y="30" font-size="14" fill="#2ee6a8">6 online</text></svg>
+@media (prefers-reduced-motion:reduce){.d{animation:none}}</style><path d="M0 12a12 12 0 0 1 12-12H788a12 12 0 0 1 12 12V76H0z" fill="#1a2730"/><text x="36" y="49" font-size="26" font-weight="700" fill="#eef7f9">RACK-01</text><circle cx="214" cy="40" r="8" fill="#a5bdc5"/><text x="236" y="49" font-size="27" fill="#a5bdc5">Projetos</text><text x="764" y="49" font-size="25" fill="#b9cfd5" text-anchor="end"></text></svg>
