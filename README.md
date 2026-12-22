@@ -46,7 +46,7 @@ O padrão de nome acima é ilustrativo. A [documentação da migração](https:/
 
 ## ~/trajeto
 
-<img src="assets/trajeto.svg" alt="Trajeto de carreira: infraestrutura de TI desde 2021, migração de 300+ estações para Linux, Linux embarcado em 2025, sistemas próprios e graduação em ADS em 2026, Terraform e Ansible em estudo agora e um laboratório público de infraestrutura como código como próximo passo" width="100%">
+<img src="assets/trajeto.svg" alt="Trajeto de carreira: infraestrutura de TI desde 2021; em 2025, migração de 300+ estações para Linux e Linux embarcado; em 2026, sistemas próprios e graduação em ADS; agora, Terraform e Ansible; próximos passos, AWS, observabilidade com Prometheus e Grafana e CI/CD" width="100%">
 
 ## English
 

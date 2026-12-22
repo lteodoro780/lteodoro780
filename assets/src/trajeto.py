@@ -7,12 +7,15 @@ MONO = "ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monos
 # quando, título, descrição, estado: "feito", "agora" ou "proximo"
 ETAPAS = [
     ("2021", "Infraestrutura de TI", "Entrada na Escola de Sargentos das Armas", "feito"),
-    ("ANO?", "300+ estações em Linux", "Liderança da migração para Kubuntu com AD", "feito"),
+    ("2025", "300+ estações em Linux", "Liderança da migração para Kubuntu com AD", "feito"),
     ("2025", "Linux embarcado", "Sala Vanguardeira, com 60+ TV Boxes ARM", "feito"),
     ("2026", "Software para a operação", "Selos Veiculares em Django e Sentinela 2.0", "feito"),
     ("2026", "Graduação em ADS", "Tecnólogo pela Estácio", "feito"),
-    ("agora", "Infraestrutura como código", "Estudo de Terraform e Ansible", "agora"),
-    ("próximo", "Laboratório público de IaC", "Criar, configurar e recuperar um ambiente do zero", "proximo"),
+    ("agora", "Terraform", "Provisionamento de infraestrutura", "agora"),
+    ("agora", "Ansible", "Automação de servidores", "agora"),
+    ("próximo", "AWS", "Infraestrutura em nuvem", "proximo"),
+    ("próximo", "Observabilidade", "Prometheus e Grafana", "proximo"),
+    ("próximo", "CI/CD", "Implantação automatizada e reversão", "proximo"),
 ]
 VERDE, AMBAR, CINZA = "#2ee6a8", "#f2b84b", "#a5bdc5"
 COR = {"feito": VERDE, "agora": AMBAR, "proximo": CINZA}
