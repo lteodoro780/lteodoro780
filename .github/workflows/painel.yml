@@ -1,0 +1,32 @@
+name: Painel
+# Consulta o estado dos projetos e guarda o desenho na branch "output".
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/painel.yml, assets/src/painel.py]
+permissions:
+  contents: write
+concurrency: painel
+jobs:
+  gerar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Gerar o painel
+        run: mkdir dist && python3 assets/src/painel.py dist/painel.svg
+      - name: Publicar na branch output
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Atualiza o painel"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
