@@ -44,6 +44,10 @@ hostnamectl set-hostname "kb-vlan$(echo "$IP" | cut -d. -f3)-pc$(echo "$IP" | cu
 
 O padrão de nome acima é ilustrativo. A [documentação da migração](https://github.com/lteodoro780/tluizlabs/blob/main/kubuntu-enterprise/deployment-300-estacoes.md) tem o processo completo.
 
+## ~/trajeto
+
+<img src="assets/trajeto.svg" alt="Trajeto de carreira: infraestrutura de TI desde 2021; em 2025, migração de 300+ estações para Linux e Linux embarcado; em 2026, sistemas próprios e graduação em ADS; agora, Terraform e Ansible; próximos passos, AWS, observabilidade com Prometheus e Grafana e CI/CD" width="100%">
+
 ## English
 
 I have worked in IT infrastructure since 2021, across Linux, Windows Server, Active Directory, networking and monitoring. I led a [Kubuntu rollout to 300+ workstations](https://lteodoro780.github.io/casos/migracao-kubuntu.html) and built [Sentinela](https://github.com/lteodoro780/SENTINELA-AI), a local AI that queries Zabbix and GLPI and asks for human approval before any change. You can also try the [3D CCTV map demo](https://lteodoro780.github.io/demos/mapa-cftv/index.html).
