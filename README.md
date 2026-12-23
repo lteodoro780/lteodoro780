@@ -15,8 +15,6 @@ Sou **Luis O. Florencio**, analista de infraestrutura de TI em Três Corações,
 
 ## ~/projetos
 
-Toque em uma unidade para abrir o projeto. O [teste diário dos links](https://github.com/lteodoro780/lteodoro780/actions/workflows/painel.yml) verifica se as páginas respondem.
-
 <p align="center"><img src="https://raw.githubusercontent.com/lteodoro780/lteodoro780/output/topo.svg" alt="Rack de projetos e resultado da última verificação dos links" width="100%" align="top"><a href="https://lteodoro780.github.io/casos/migracao-kubuntu.html"><img src="assets/rack/kubuntu.svg" alt="Kubuntu em 300+ estações: migração para Linux com Active Directory" width="100%" align="top"></a><a href="https://github.com/lteodoro780/SENTINELA-AI"><img src="assets/rack/sentinela.svg" alt="Sentinela 2.0: IA local que consulta Zabbix e GLPI" width="100%" align="top"></a><a href="https://lteodoro780.github.io/demos/mapa-cftv/index.html"><img src="assets/rack/mapa-cftv.svg" alt="Mapa CFTV em 3D: demo com câmeras, cones e pontos cegos" width="100%" align="top"></a><a href="https://github.com/lteodoro780/sistema-selos-veiculares"><img src="assets/rack/selos.svg" alt="Selos Veiculares: selo em PDF e consulta por QR Code" width="100%" align="top"></a><a href="https://github.com/lteodoro780/vanguardeira-project"><img src="assets/rack/vanguardeira.svg" alt="Sala Vanguardeira: 60+ TV Boxes viraram estações Linux" width="100%" align="top"></a><a href="https://github.com/lteodoro780/lamina-rubra"><img src="assets/rack/lamina-rubra.svg" alt="Lamina Rubra: jogo J2ME de 2007 em um motor novo" width="100%" align="top"></a><img src="assets/rack/base.svg" alt="" width="100%" align="top"></p>
 
 ## ~/status
