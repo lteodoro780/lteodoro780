@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76" width="800" height="76" role="img"><title>Rack de projetos — 6/6 links OK — 23/12 08:50 BRT</title><style>text{font-family:ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76" width="800" height="76" role="img"><title>Rack de projetos — 6/6 links OK — 23/12 13:36 BRT</title><style>text{font-family:ui-monospace,'SF Mono','Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace}
 .curta{display:none}
 @media (max-width:600px){
   .stack,.desc,.grade{display:none}
@@ -8,4 +8,4 @@
 }
 @keyframes p{0%,100%{opacity:1}50%{opacity:.2}}
 .d{animation:p 1.4s steps(2) infinite}
-@media (prefers-reduced-motion:reduce){.d{animation:none}}</style><path d="M0 12a12 12 0 0 1 12-12H788a12 12 0 0 1 12 12V76H0z" fill="#1a2730"/><text x="36" y="49" font-size="26" font-weight="700" fill="#eef7f9">RACK-01</text><circle cx="214" cy="40" r="8" fill="#2ee6a8"/><text x="236" y="49" font-size="27" fill="#2ee6a8">6/6 links OK</text><text x="764" y="49" font-size="25" fill="#b9cfd5" text-anchor="end">23/12 08:50 BRT</text></svg>
+@media (prefers-reduced-motion:reduce){.d{animation:none}}</style><path d="M0 12a12 12 0 0 1 12-12H788a12 12 0 0 1 12 12V76H0z" fill="#1a2730"/><text x="36" y="49" font-size="26" font-weight="700" fill="#eef7f9">RACK-01</text><circle cx="214" cy="40" r="8" fill="#2ee6a8"/><text x="236" y="49" font-size="27" fill="#2ee6a8">6/6 links OK</text><text x="764" y="49" font-size="25" fill="#b9cfd5" text-anchor="end">23/12 13:36 BRT</text></svg>
